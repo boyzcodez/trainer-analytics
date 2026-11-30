@@ -1,31 +1,33 @@
 import './App.css'
+import { BrowserRouter, Routes, Route, Link } from 'react-router'
 import CostumerList from './Components/CostumerList'
-import './App.css'
-import CssBaseline  from '@mui/material/CssBaseline'
-import Container  from '@mui/material/Container'
+import TrainingList from './Components/TrainingList'
+import CssBaseline from '@mui/material/CssBaseline'
+import Container from '@mui/material/Container'
 import AppBar from '@mui/material/AppBar'
-import ToolBar from '@mui/material/Toolbar'
-import Typography  from '@mui/material/Typography'
+import Toolbar from '@mui/material/Toolbar'
+import Typography from '@mui/material/Typography'
+import Button from '@mui/material/Button'
 
 function App() {
 
   return (
-    <>
-    <Container maxWidth="lg">
-
-      <AppBar>
-        <ToolBar>
-          <Typography variant='h6'>Personal Trainer</Typography>
-        </ToolBar>
-      </AppBar>
-
-      <CostumerList>
-        
-      </CostumerList>
-
-      <CssBaseline/>
-    </Container>
-    </>
+    <BrowserRouter>
+      <Container maxWidth="lg">
+        <AppBar>
+          <Toolbar>
+            <Typography variant='h6' sx={{ mr: 4 }}>Personal Trainer</Typography>
+            <Button color="inherit" component={Link} to="/">Customers</Button>
+            <Button color="inherit" component={Link} to="/trainings">Trainings</Button>
+          </Toolbar>
+        </AppBar>
+        <Routes>
+          <Route path="/" element={<CostumerList/>} />
+          <Route path="/trainings" element={<TrainingList/>} />
+        </Routes>
+        <CssBaseline/>
+      </Container>
+    </BrowserRouter>
   )
 }
 
