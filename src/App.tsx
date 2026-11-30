@@ -13,7 +13,7 @@ function App() {
     <>
     <Container maxWidth="lg">
 
-      <AppBar position='static' sx={{mb: 2}}>
+      <AppBar>
         <ToolBar>
           <Typography variant='h6'>Personal Trainer</Typography>
         </ToolBar>
