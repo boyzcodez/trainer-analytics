@@ -3,14 +3,12 @@ import type { TrainingData } from "../types";
 import { getTrainers } from "../trainerapi";
 import type { GridColDef } from "@mui/x-data-grid";
 import { DataGrid } from "@mui/x-data-grid";
-
-const pad = (n: number) => String(n).padStart(2, '0');
+import dayjs from "dayjs";
 
 // Formats an ISO date string as dd.mm.yyyy hh:mm
 const formatDate = (value: string) => {
   if (!value) return '';
-  const date = new Date(value);
-  return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return dayjs(value).format('DD.MM.YYYY HH:mm');
 };
 
 function TrainingList() {
