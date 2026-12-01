@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
+# Personal Trainer (trainer-analytics)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Note:** This is not a real product. It's a school front-end project used for practising React and trying out different packages. Expect rough edges and unfinished features.
 
-Currently, two official plugins are available:
+A small React + TypeScript app that shows customers and training sessions from a Personal Trainer REST API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
 
-## React Compiler
+**Customers:** list of customers with sorting, paging and delete
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Customer list](docs/screenshots/customers.png)
 
-## Expanding the ESLint configuration
+**Trainings:** training sessions with customer names and search by last name
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+![Training list](docs/screenshots/trainings.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Calendar:** calendar view (work in progress, not showing trainings yet)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+![Calendar](docs/screenshots/calendar.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## What's in it
 
-```
+- Customer list (`/`): view and delete customers
+- Training list (`/trainings`): view trainings with the linked customer and search by last name
+- Calendar (`/calendar`): month/week/day/agenda views
+- Burger menu for navigating between pages
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Packages being tried out
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Package | Used for |
+| --- | --- |
+| [Vite](https://vite.dev/) + React + TypeScript | Project setup and tooling |
+| [MUI](https://mui.com/) (`@mui/material`, `@mui/icons-material`) | UI components and icons |
+| [MUI X Data Grid](https://mui.com/x/react-data-grid/) | Customer and training tables |
+| [React Router](https://reactrouter.com/) | Page routing |
+| [Day.js](https://day.js.org/) | Date formatting |
+| [React Big Calendar](https://github.com/jquense/react-big-calendar) | Calendar page |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Running it locally
 
-```
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file in the project root with the API base URL (it must end with `/`):
+
+   ```env
+   VITE_API_URL=https://your-api-url/api/
+   ```
+
+3. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+### Other scripts
+
+- `npm run build`: type-check and build for production
+- `npm run lint`: run ESLint
+- `npm run preview`: preview the production build
+- `node scripts/seedCustomers.mjs` / `node scripts/seedTrainings.mjs`: add some fake test data to the API
