@@ -1,4 +1,4 @@
-export type CostumerData = {
+export type CustomerData = {
     firstname: string;
     lastname: string;
     streetaddress: string;

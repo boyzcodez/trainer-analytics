@@ -1,7 +1,7 @@
 import './App.css'
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router'
-import CostumerList from './Components/CostumerList'
+import CustomerList from './Components/CustomerList'
 import TrainingList from './Components/TrainingList'
 import CssBaseline from '@mui/material/CssBaseline'
 import Container from '@mui/material/Container'
@@ -57,7 +57,7 @@ function App() {
           </Toolbar>
         </AppBar>
         <Routes>
-          <Route path="/" element={<CostumerList/>} />
+          <Route path="/" element={<CustomerList/>} />
           <Route path="/trainings" element={<TrainingList/>} />
           <Route path="/calendar" element={<Calendar/>}/>
         </Routes>

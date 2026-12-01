@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { CostumerData } from "../types";
+import type { CustomerData } from "../types";
 import { getCustomers, deleteCustomer } from "../trainerapi";
 import type { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import { DataGrid } from "@mui/x-data-grid";
@@ -7,8 +7,8 @@ import IconButton from "@mui/material/IconButton";
 import Snackbar from "@mui/material/Snackbar";
 import DeleteIcon from "@mui/icons-material/Delete";
 
-function CostumerList() {
-  const [costumers, setCostumers] = useState<CostumerData[] | null>();
+function CustomerList() {
+  const [customers, setCustomers] = useState<CustomerData[] | null>();
     const [open, setOpen] = useState(false);
 
   const columns: GridColDef[] = [
@@ -25,9 +25,9 @@ function CostumerList() {
         }
     ]
 
-  const fetchCostumers = () => {
+  const fetchCustomers = () => {
         getCustomers()
-        .then(data => setCostumers(data._embedded.customers))
+        .then(data => setCustomers(data._embedded.customers))
         .catch(err => console.error(err))
     }
 
@@ -35,7 +35,7 @@ function CostumerList() {
         if (window.confirm("Are you sure?")) {
             deleteCustomer(url)
             .then(() => {
-                fetchCostumers()
+                fetchCustomers()
                 setOpen(true)
             })
             .catch(err => console.error(err))
@@ -44,14 +44,14 @@ function CostumerList() {
     }
 
   useEffect(() => {
-      fetchCostumers();
+      fetchCustomers();
   }, [])
 
   return (
     <>
       <div style={{width: '100%', height: 500, paddingTop: 70}}>
           <DataGrid
-          rows={costumers || []}
+          rows={customers || []}
           columns={columns}
           autoPageSize
           getRowId={row => row._links.self.href}
@@ -59,7 +59,7 @@ function CostumerList() {
       </div>
       <Snackbar
         open={open}
-        message="Costumer deleted successfully"
+        message="Customer deleted successfully"
         autoHideDuration={3000}
         onClose={() => setOpen(false)}
         />
@@ -67,4 +67,4 @@ function CostumerList() {
   )
 }
 
-export default CostumerList
+export default CustomerList
