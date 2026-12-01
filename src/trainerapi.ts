@@ -20,10 +20,22 @@ export function getTrainers() {
         })
 }
 
+// Returns trainings with the customer object embedded (plain array, not HAL)
+export function getTrainingsWithCustomers() {
+    return fetch(import.meta.env.VITE_API_URL + "gettrainings")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Error when fetching trainings");
+            }
+
+            return response.json();
+        })
+}
+
 export function deleteCustomer(url: string) {
     return fetch(url, {method: 'DELETE'})
         .then(response => {
-            if (!response.ok) throw new Error("Error when deleting a car")
+            if (!response.ok) throw new Error("Error when deleting a customer")
 
         return response.json()
         })

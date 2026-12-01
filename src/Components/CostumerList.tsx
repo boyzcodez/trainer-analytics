@@ -59,7 +59,7 @@ function CostumerList() {
       </div>
       <Snackbar
         open={open}
-        message="Car deleted successfully"
+        message="Costumer deleted successfully"
         autoHideDuration={3000}
         onClose={() => setOpen(false)}
         />
